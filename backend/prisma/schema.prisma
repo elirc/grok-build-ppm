@@ -1,0 +1,115 @@
+// Prisma schema for Project Portfolio Management (PPM) system
+// This models a realistic enterprise domain:
+// - Organizations (tenants)
+// - Portfolios (high-level groupings)
+// - Projects
+// - Tasks (with status and dependencies)
+// - Users with roles
+//
+// Educational notes:
+// - We use proper relationships instead of flat tables.
+// - Enums for status to enforce domain rules.
+// - Audit fields (createdAt, updatedAt) for traceability.
+// - This schema will evolve in PHASE_PLANS.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String    @id @default(cuid())
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  portfolios Portfolio[]
+  users      User[]
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  passwordHash   String
+  name           String
+  role           Role      @default(MEMBER)
+  organizationId String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  assignedTasks  Task[]       @relation("TaskAssignee")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+model Portfolio {
+  id             String    @id @default(cuid())
+  name           String
+  description    String?
+  organizationId String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  projects       Project[]
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  status      String    @default("ACTIVE") // ACTIVE, ON_HOLD, COMPLETED, ARCHIVED
+  portfolioId String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id])
+  tasks       Task[]
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  status      TaskStatus @default(TODO)
+  dueDate     DateTime?
+  projectId   String
+  assigneeId  String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  project     Project @relation(fields: [projectId], references: [id])
+  assignee    User?   @relation("TaskAssignee", fields: [assigneeId], references: [id])
+
+  // Self-referential for dependencies (simple for learning)
+  dependsOn   Task[]  @relation("TaskDependencies")
+  dependents  Task[]  @relation("TaskDependencies")
+
+  comments    Comment[]
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+  BLOCKED
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  taskId    String
+  authorId  String
+  createdAt DateTime @default(now())
+
+  task      Task @relation(fields: [taskId], references: [id])
+}
