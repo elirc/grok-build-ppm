@@ -35,6 +35,7 @@ interface RegisterInput {
   email: string;
   password: string;
   name: string;
+  organizationId: string;
 }
 
 interface LoginInput {
@@ -60,6 +61,7 @@ export async function register(input: RegisterInput) {
       email: input.email,
       passwordHash,
       name: input.name,
+      organizationId: input.organizationId,
     },
   });
 

@@ -10,6 +10,12 @@ export async function getAllPortfolios() {
   });
 }
 
-export async function createPortfolio(data: { name: string; description?: string }) {
-  return prisma.portfolio.create({ data });
+export async function createPortfolio(data: { name: string; description?: string | null; organizationId: string }) {
+  return prisma.portfolio.create({
+    data: {
+      name: data.name.trim(),
+      description: data.description ?? null,
+      organizationId: data.organizationId,
+    },
+  });
 }

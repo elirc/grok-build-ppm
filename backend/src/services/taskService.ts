@@ -22,6 +22,34 @@
 // =============================================================================
 
 import { prisma } from '../lib/prisma';
+import { Prisma } from '@prisma/client';
+import { z } from 'zod';
+
+const taskStatus = z.enum(['TODO', 'IN_PROGRESS', 'DONE', 'BLOCKED']);
+const dueDate = z.string().datetime({ offset: true }).transform((value) => new Date(value)).nullable().optional();
+
+export const createTaskSchema = z.object({
+  title: z.string().trim().min(1),
+  description: z.string().trim().nullable().optional(),
+  status: taskStatus.optional(),
+  projectId: z.string().trim().min(1),
+  assigneeId: z.string().trim().min(1).nullable().optional(),
+  dueDate,
+}).strict();
+
+export const updateTaskSchema = z.object({
+  title: z.string().trim().min(1).optional(),
+  description: z.string().trim().nullable().optional(),
+  status: taskStatus.optional(),
+  projectId: z.string().trim().min(1).optional(),
+  assigneeId: z.string().trim().min(1).nullable().optional(),
+  dueDate,
+}).strict().refine((value) => Object.keys(value).length > 0, { message: 'At least one task field is required.' });
+
+export type CreateTaskInput = z.input<typeof createTaskSchema>;
+export type UpdateTaskInput = z.input<typeof updateTaskSchema>;
+export type ParsedCreateTaskInput = z.output<typeof createTaskSchema>;
+export type ParsedUpdateTaskInput = z.output<typeof updateTaskSchema>;
 
 export async function getAllTasks() {
   return prisma.task.findMany({
@@ -44,33 +72,30 @@ export async function getTaskById(id: string) {
   });
 }
 
-export async function createTask(data: {
-  title: string;
-  description?: string;
-  projectId: string;
-  assigneeId?: string;
-  dueDate?: string;
-}) {
+export async function createTask(input: unknown) {
+  const data = createTaskSchema.parse(input);
   return prisma.task.create({
     data: {
       title: data.title,
-      description: data.description,
+      description: data.description ?? null,
       projectId: data.projectId,
-      assigneeId: data.assigneeId,
-      dueDate: data.dueDate ? new Date(data.dueDate) : null,
+      assigneeId: data.assigneeId ?? null,
+      dueDate: data.dueDate ?? null,
+      status: data.status,
     },
   });
 }
 
-export async function updateTask(id: string, data: any) {
+export async function updateTask(id: string, input: unknown) {
+  const data = updateTaskSchema.parse(input);
   try {
     return await prisma.task.update({
       where: { id },
       data,
     });
   } catch (error) {
-    // Prisma throws when record doesn't exist
-    return null;
+    if (isMissingRecord(error)) return null;
+    throw error;
   }
 }
 
@@ -78,7 +103,12 @@ export async function deleteTask(id: string) {
   try {
     await prisma.task.delete({ where: { id } });
     return true;
-  } catch {
-    return false;
+  } catch (error) {
+    if (isMissingRecord(error)) return false;
+    throw error;
   }
+}
+
+function isMissingRecord(error: unknown): boolean {
+  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025';
 }

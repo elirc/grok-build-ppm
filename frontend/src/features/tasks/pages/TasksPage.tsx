@@ -18,10 +18,10 @@
 // =============================================================================
 
 import { useQuery } from '@tanstack/react-query';
-import { taskApi } from '../../api/client';
+import { taskApi, Task } from '../../../api/client';
 
 export function TasksPage() {
-  const { data: tasks = [], isLoading, error } = useQuery({
+  const { data: tasks = [], isLoading, error } = useQuery<Task[]>({
     queryKey: ['tasks'],
     queryFn: taskApi.list,
   });
@@ -53,7 +53,7 @@ export function TasksPage() {
           </div>
         ) : (
           <div className="divide-y">
-            {tasks.map((task: any) => (
+            {tasks.map((task) => (
               <div key={task.id} className="p-4 hover:bg-gray-50 cursor-pointer">
                 <div className="font-medium">{task.title}</div>
                 {task.description && (

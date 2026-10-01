@@ -13,44 +13,54 @@
 // Current implementation uses native fetch for simplicity and zero dependencies.
 // In larger codebases you might use Axios or a generated client from OpenAPI.
 //
-// All functions return the `data` property from our standard response shape.
+// CRUD responses use a data envelope; authentication returns user/token directly.
 // =============================================================================
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
-async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+export interface Task {
+  id: string;
+  title: string;
+  description?: string | null;
+  status: 'TODO' | 'IN_PROGRESS' | 'DONE' | 'BLOCKED';
+  dueDate?: string | null;
+}
+
+async function request<T>(endpoint: string, options: RequestInit = {}, envelope = true): Promise<T> {
   const res = await fetch(`${API_BASE}${endpoint}`, {
+    ...options,
     headers: {
       'Content-Type': 'application/json',
-      ...options.headers,
+      ...Object.fromEntries(new Headers(options.headers).entries()),
     },
-    ...options,
   });
 
   if (!res.ok) {
     const error = await res.json().catch(() => ({}));
-    throw new Error(error.error || `Request failed with status ${res.status}`);
+    const message = typeof error.error === 'string' ? error.error : error.error?.message;
+    throw new Error(typeof message === 'string' ? message : `Request failed with status ${res.status}`);
   }
 
+  if (res.status === 204) return undefined as T;
   const json = await res.json();
-  return json.data as T;
+  return (envelope ? json.data : json) as T;
 }
 
 // =============================================================================
 // AUTH
 // =============================================================================
 export const authApi = {
-  register: (data: { email: string; password: string; name: string }) =>
+  register: (data: { email: string; password: string; name: string; organizationId: string }) =>
     request<{ token: string; user: any }>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(data),
-    }),
+    }, false),
 
   login: (data: { email: string; password: string }) =>
     request<{ token: string; user: any }>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(data),
-    }),
+    }, false),
 };
 
 // =============================================================================
@@ -58,7 +68,7 @@ export const authApi = {
 // =============================================================================
 export const portfolioApi = {
   list: () => request<any[]>('/portfolios'),
-  create: (data: { name: string; description?: string }) =>
+  create: (data: { name: string; description?: string; organizationId: string }) =>
     request<any>('/portfolios', { method: 'POST', body: JSON.stringify(data) }),
 };
 
@@ -78,12 +88,12 @@ export const projectApi = {
 // TASKS
 // =============================================================================
 export const taskApi = {
-  list: () => request<any[]>('/tasks'),
-  get: (id: string) => request<any>(`/tasks/${id}`),
-  create: (data: any) => request<any>('/tasks', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id: string, data: any) => request<any>(`/tasks/${id}`, { 
+  list: () => request<Task[]>('/tasks'),
+  get: (id: string) => request<Task>(`/tasks/${id}`),
+  create: (data: unknown) => request<Task>('/tasks', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id: string, data: unknown) => request<Task>(`/tasks/${id}`, {
     method: 'PATCH', 
     body: JSON.stringify(data) 
   }),
-  delete: (id: string) => request(`/tasks/${id}`, { method: 'DELETE' }),
+  delete: (id: string) => request<void>(`/tasks/${id}`, { method: 'DELETE' }),
 };

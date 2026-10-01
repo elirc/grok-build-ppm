@@ -31,6 +31,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import { z } from 'zod';
 
 // Import route modules (we will create these with heavy comments)
 import portfolioRoutes from './routes/portfolioRoutes';
@@ -41,7 +42,7 @@ import authRoutes from './routes/authRoutes';
 // Load environment variables early
 dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 4000;
 
 // -----------------------------------------------------------------------------
@@ -86,22 +87,22 @@ app.get('/health', (req, res) => {
 // In a real mid-level system you would have custom error classes,
 // structured logging, and different behavior per environment.
 // This is a starting point with comments.
-app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof SyntaxError && 'type' in err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON body' });
+  }
+  if (err instanceof z.ZodError) {
+    return res.status(400).json({ error: 'Validation failed', details: err.errors });
+  }
   console.error('Unhandled error:', err);
-  
-  const status = err.status || 500;
-  res.status(status).json({
-    error: {
-      message: process.env.NODE_ENV === 'development' ? err.message : 'Internal Server Error',
-      // In production we would not leak stack traces
-    }
-  });
+  return res.status(500).json({ error: { message: 'Internal Server Error' } });
 });
 
 // -----------------------------------------------------------------------------
 // START SERVER
 // -----------------------------------------------------------------------------
-app.listen(PORT, () => {
+if (require.main === module) app.listen(PORT, () => {
   console.log(`🚀 PPM Backend running on http://localhost:${PORT}`);
   console.log(`📘 See JOURNAL.md and PHASE_PLANS.md for learning context`);
 });

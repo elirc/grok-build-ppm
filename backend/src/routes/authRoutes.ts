@@ -27,8 +27,9 @@ const router = Router();
 const registerSchema = z.object({
   email: z.string().email("Invalid email format"),
   password: z.string().min(8, "Password must be at least 8 characters"),
-  name: z.string().min(2, "Name is required"),
-});
+  name: z.string().trim().min(2, "Name is required"),
+  organizationId: z.string().trim().min(1, "Organization is required"),
+}).strict();
 
 // Zod schema for login
 const loginSchema = z.object({

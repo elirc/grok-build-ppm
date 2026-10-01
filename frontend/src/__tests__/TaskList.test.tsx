@@ -6,6 +6,7 @@
  */
 
 import { render, screen } from '@testing-library/react';
+import { expect, test } from 'vitest';
 import { TaskList } from '../features/tasks/components/TaskList';
 
 test('renders tasks', () => {

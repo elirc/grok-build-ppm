@@ -86,4 +86,8 @@ grokbuildppmproject/
 
 See PHASE_PLANS.md for how to extend this project through multiple phases to reach mid/senior level skills.
 
+## Active CRUD Boundary Course
+
+The current task slice is documented in [astraupskill/README.md](astraupskill/README.md). It follows a real task PATCH from React through Express, Zod, Prisma, and error middleware. The course demonstrates why parsed Zod output must be the value sent to Prisma, how omitted fields differ from explicit `null`, and how only Prisma’s missing-record error should become 404. It also records the small schema-consistency repairs for organization identifiers, project routes, and local test startup. The scaffold’s future authentication, tenant authorization, pagination, and repository layers remain documented aspirations rather than implemented behavior.
+
 Good luck – read the comments!

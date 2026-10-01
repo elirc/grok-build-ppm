@@ -1,0 +1,15 @@
+
+> grokbuildppmproject-frontend@0.0.0 test
+> vitest --run
+
+
+ RUN  v1.6.1 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/frontend
+
+ ✓ src/__tests__/client.test.ts  (4 tests) 137ms
+ ✓ src/__tests__/TaskList.test.tsx  (2 tests) 307ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  13:04:23
+   Duration  18.69s (transform 2.07s, setup 3.13s, collect 3.70s, tests 444ms, environment 12.69s, prepare 11.76s)
+

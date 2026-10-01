@@ -1,0 +1,40 @@
+
+> grokbuildppmproject-backend@1.0.0 test
+> vitest run --reporter=dot
+
+
+ RUN  v1.6.0 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend
+
+stderr | src/__tests__/taskService.test.ts > task validation and persistence boundary > uses parsed bodies on real routes and forwards async outage as sanitized 500
+Unhandled error: Error: database offline: private details
+    at C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\475084a31c00\backend\src\__tests__\taskService.test.ts:99:41
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at runTest (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:958:5)
+    at startTests (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:967:3)
+    at file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7
+    at withEnv (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:83:5)
+    at run (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:105:3)
+
+stderr | src/__tests__/taskService.test.ts > task validation and persistence boundary > keeps portfolio async errors on the global path and exercises project setup routes
+Unhandled error: Error: portfolio database outage
+    at C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\475084a31c00\backend\src\__tests__\taskService.test.ts:119:48
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at runTest (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:958:5)
+    at startTests (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/@vitest/runner/dist/index.js:967:3)
+    at file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7
+    at withEnv (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:83:5)
+    at run (file:///C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/475084a31c00/backend/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:105:3)
+
+ ✓ src/__tests__/taskService.test.ts  (8 tests) 741ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  13:02:32
+   Duration  17.29s (transform 5.77s, setup 0ms, collect 11.60s, tests 741ms, environment 1ms, prepare 2.10s)
+
