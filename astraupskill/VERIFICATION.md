@@ -34,7 +34,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed' }
 Set-Location ..
 ```
 
-The recorded environment used Node 22.16.0, npm 10.9.2, Prisma 5.22, Vitest 1.6.1 and Vite 5.4.21. The preserved JSON files contain exact commands, working directories, timestamps, exit codes and environment overrides. Their original paths point to the isolated review workspace; the commands above work from the delivered project. See [backend tests](evidence/backend-test-04.log), [backend build](evidence/backend-build-04.json), [frontend tests](evidence/frontend-test-03.log), [frontend build](evidence/frontend-build-03.json), [Prisma validation](evidence/backend-prisma-validate-03.json), and [client generation](evidence/backend-prisma-generate-01.json).
+The recorded environment used Node 22.16.0, npm 10.9.2, Prisma 5.22, Vitest 1.6.0 (backend) and 1.6.1 (frontend), and Vite 5.4.21. Those versions come from the lockfiles and the `RUN v1.6.0` line in the backend test log. The preserved JSON files contain exact commands, working directories, timestamps, exit codes and environment overrides. Their original paths point to the isolated review workspace; the commands above work from the delivered project. See [backend tests](evidence/backend-test-04.log), [backend build](evidence/backend-build-04.json), [frontend tests](evidence/frontend-test-03.log), [frontend build](evidence/frontend-build-03.json), [Prisma validation](evidence/backend-prisma-validate-03.json), and [client generation](evidence/backend-prisma-generate-01.json).
 
 ## What the checks establish
 

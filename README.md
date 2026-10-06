@@ -23,12 +23,11 @@ It mirrors what engineers build at small-to-mid size companies for internal tool
 - Express (lightweight, common in startups)
 - Prisma + PostgreSQL (type-safe ORM, industry standard)
 - Zod (validation)
-- JWT + role-based permissions
+- JWT issued on register/login (no route verifies it yet; roles exist only in the schema)
 
 **Frontend**
 - React + TypeScript (Vite)
 - TanStack Query (server state management)
-- React Hook Form + Zod (forms)
 - Tailwind CSS
 - React Router
 - Feature-based architecture
@@ -55,32 +54,34 @@ It mirrors what engineers build at small-to-mid size companies for internal tool
 
 This project is intentionally **not** production-complete. The value is in the learning and comments.
 
-## Folder Structure
+## Folder Structure (as committed, checked 2026-10-06)
 
 ```
 grokbuildppmproject/
-├── backend/                 # Node + TS + Express + Prisma
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   ├── routes/
-│   │   ├── middleware/
-│   │   ├── types/
-│   │   └── ...
-│   └── prisma/
-├── frontend/                # React + TS + Vite
+├── backend/                 # Node + TS + Express 4 + Prisma 5
+│   ├── prisma/schema.prisma # Organization, User, Portfolio, Project, Task, Comment (no migrations yet)
 │   └── src/
-│       ├── features/        # Feature-based (portfolios, projects, tasks, etc.)
-│       ├── components/
-│       ├── hooks/
-│       ├── api/
-│       └── lib/
-├── docker-compose.yml
+│       ├── index.ts         # app setup, routes, global error handler; exports `app`
+│       ├── lib/prisma.ts    # Prisma client singleton
+│       ├── routes/          # auth, portfolio, project, task routers
+│       ├── controllers/     # taskController only
+│       ├── services/        # auth, portfolio, project, task (Zod schemas live in taskService)
+│       └── __tests__/       # taskService.test.ts (8 Vitest tests, Prisma mocked)
+├── frontend/                # React 18 + TS + Vite + TanStack Query + Tailwind
+│   └── src/
+│       ├── api/client.ts    # fetch wrapper + authApi/portfolioApi/projectApi/taskApi
+│       ├── features/        # portfolios, projects, tasks (list pages; TaskList component)
+│       ├── hooks/           # usePortfolios
+│       └── __tests__/       # client.test.ts (4) + TaskList.test.tsx (2)
+├── astraupskill/            # The CRUD-boundary course (start here)
+├── dfableandopus/           # Interview prep built on the course
+├── docker-compose.yml       # Postgres 16 on 5432
 ├── JOURNAL.md               # Senior SWE decision journal
 ├── PHASE_PLANS.md           # Detailed phases and learning roadmap
 └── README.md
 ```
+
+There is no `repositories/`, `middleware/` or `types/` layer yet: controllers and services call Prisma directly. Auth middleware, the repository layer and React Hook Form forms are Phase 1–2 work in PHASE_PLANS.md.
 
 ## Next Steps
 

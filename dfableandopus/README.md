@@ -16,10 +16,11 @@ Node and TypeScript back-end roles. The vocabulary transfers directly to .NET: s
 
 - Days 1 to 3: [01-INTERVIEW-QUESTIONS.md](01-INTERVIEW-QUESTIONS.md) with `backend/src/services/taskService.ts` and the `astraupskill/snapshots/` originals side by side.
 - Days 4 and 5: [02-STORIES-AND-RESUME.md](02-STORIES-AND-RESUME.md).
-- Days 6 to 8: [03-CODE-READING-DRILL.md](03-CODE-READING-DRILL.md).
-- Days 9 to 11: [04-TAKE-HOME.md](04-TAKE-HOME.md).
-- Days 12 and 13: [05-SYSTEM-DESIGN-FOLLOWUPS.md](05-SYSTEM-DESIGN-FOLLOWUPS.md).
-- Daily: [06-FLASHCARDS.md](06-FLASHCARDS.md).
+- Days 6 to 8: code reading. Walk [../astraupskill/07-TRACE-LAB.md](../astraupskill/07-TRACE-LAB.md) aloud, one ledger row at a time, naming each file and line the request touches.
+- Days 9 to 11: take-home practice. Do [../astraupskill/05-PRACTICE.md](../astraupskill/05-PRACTICE.md) exercises 0, 4 and 8 under a timer, then review them against [../astraupskill/06-SOLUTIONS-AND-REVIEW.md](../astraupskill/06-SOLUTIONS-AND-REVIEW.md).
+- Days 12 and 13: system-design follow-ups. Rehearse B4, F3 and F6 in 01 until you can extend each one past the written answer.
+
+(As of 2026-10-06, this folder contains only the README, 01 and 02. The code-reading drill, take-home, system-design and flashcard files the original plan listed were never written, so the days above point at the existing course material instead.)
 
 ## Limits to say first, because they are large
 

@@ -16,6 +16,13 @@ The phases are designed to progressively build mid-to-senior level skills in arc
 
 **Next:** Implement core CRUD + authentication in Phase 1.
 
+> **Status 2026-10-06 (checked against the code):**
+> - The scaffold list above overstates the layering. There is no `repositories/` folder, and only tasks have a controller; portfolio and project routes call their services directly.
+> - **Phase 1, partly done.** `POST /api/auth/register` and `/login` hash with bcrypt and issue a JWT, but no middleware verifies it, so every route is open. Portfolios and projects have list + create only. Tasks have full CRUD with strict Zod validation (the `astraupskill/` course). There's no pagination, no authorization, and no React Hook Form; the frontend pages are read-only lists with no auth screens. The schema's roles are `OWNER`/`ADMIN`/`MEMBER`, not the four roles named below.
+> - **Phase 2, schema only.** `Task.status`, `assigneeId`, the `dependsOn`/`dependents` self-relation and the `Comment` model exist in `schema.prisma`, but no endpoint or UI uses them. (`Comment.authorId` has no relation to `User`.)
+> - **Phase 3, started.** A global error handler maps malformed JSON and `ZodError` to 400 and everything else to a generic 500, and `/health` exists. Tests: 8 backend (Prisma mocked, real routes) + 6 frontend.
+> - **Phases 4–5:** only `docker-compose.yml` (Postgres 16). No migrations directory exists yet.
+
 ---
 
 ## Phase 1: Core Domain + Authentication + Basic CRUD

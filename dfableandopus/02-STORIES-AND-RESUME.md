@@ -24,9 +24,9 @@
 
 **Situation.** Proving the async behaviour needed the real Express app, but importing the entry point started a listener, so a suite could not import it safely.
 
-**Task.** Make the app importable without a side effect, and prove that a rejected async handler becomes a response rather than a hang.
+**Task.** Make the app importable without a side effect, and prove that a rejected async handler becomes a 500 response rather than a crashed process or a hung request.
 
-**Action.** `backend/src/index.ts:45` exports `app` and line 105 guards `app.listen` with `require.main === module`. The task router wraps every handler in `asyncHandler` (`backend/src/routes/taskRoutes.ts:10-12`), which does `void Promise.resolve(handler(...)).catch(next)`; without it, Express 4 leaves a rejected promise as an unhandled rejection and the request hangs until the client gives up.
+**Action.** `backend/src/index.ts:45` exports `app` and line 105 guards `app.listen` with `require.main === module`. The task router wraps every handler in `asyncHandler` (`backend/src/routes/taskRoutes.ts:10-12`), which does `void Promise.resolve(handler(...)).catch(next)`; without it, Express 4 leaves a rejected promise as an unhandled rejection, which on Node 15 and later exits the process by default (older Node leaves the request hanging until the client gives up).
 
 **Result.** The suite binds an ephemeral loopback port, drives the real routes and the real error handler, and closes afterwards. Fourteen checks pass overall, eight backend and six frontend, with both TypeScript builds and the Vite production build green, recorded in `astraupskill/VERIFICATION.md` with the command logs in `astraupskill/evidence/`.
 

@@ -88,7 +88,7 @@ There is no single correct implementation here, so review it by what the test pr
 
 - keeps the whole row, not one field: `const before = await prisma.task.findUniqueOrThrow({ where: { id } })`, then after the rejected PATCH `expect(await prisma.task.findUniqueOrThrow({ where: { id } })).toEqual(before)`. Comparing only `title` would pass even if the service had written `updatedAt`, or had written and rolled back sloppily.
 - asserts the row **count** as well, because "unchanged row" and "no extra row" are different claims.
-- uses a database it is willing to destroy, and says so in a comment. A test that truncates tables must refuse to run unless the connection string is the disposable one - the sibling order project enforces this with a required test marker plus an exact database-name check, and copying that guard is the point of reading it.
+- uses a database it is willing to destroy, and says so in a comment. A test that truncates tables must refuse to run unless the connection string is the disposable one - in the separate `elirc/grok-build-order` repository, `backend/src/__tests__/orderService.test.ts` refuses to run unless `ORDER_TEST_DATABASE` is `owned-temporary-cluster`, the host is `127.0.0.1` and the database is `astra_order_test`, and it re-checks the database name before resetting anything, and copying that guard is the point of reading it.
 - tears the database down in a `finally`, so a failed assertion does not leave a cluster or container running.
 
 A weak answer mocks something "just for setup", at which point it is proving the mock again. Another weak answer asserts only the 400 - that is already covered by the existing suite, and the whole value of this exercise is the state comparison that follows the 400.
